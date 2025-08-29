@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food_Market - Votre épicerie en ligne</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 12px;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .bounce-in {
+            animation: bounceIn 0.5s ease-out;
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .carousel-container {
+            overflow: hidden;
+        }
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .product-hover {
+            transition: all 0.3s ease;
+        }
+        .product-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation Moderne -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-lg fixed w-full top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <h1 class="text-3xl font-bold bg-gradient-to-r from-green-600 to-emerald-500 bg-clip-text text-transparent">🍎 Food_Market</h1>
+                </div>
+                <div class="hidden lg:flex items-center space-x-1">
+                    <div class="flex items-center bg-gray-50 rounded-full p-1">
+                        <button class="px-6 py-2 rounded-full text-gray-600 hover:text-green-600 hover:bg-white transition-all duration-300 font-medium">
+                            Fruits & Légumes
+                        </button>
+                        <button class="px-6 py-2 rounded-full text-gray-600 hover:text-green-600 hover:bg-white transition-all duration-300 font-medium">
+                            Boulangerie
+                        </button>
+                        <button class="px-6 py-2 rounded-full text-gray-600 hover:text-green-600 hover:bg-white transition-all duration-300 font-medium">
+                            Poissonnerie
+                        </button>
+                        <button class="px-6 py-2 rounded-full text-gray-600 hover:text-green-600 hover:bg-white transition-all duration-300 font-medium">
+                            Épicerie
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center bg-gray-50 rounded-full px-4 py-2">
+                        <i class="fas fa-search text-gray-400 mr-3"></i>
+                        <input type="text" placeholder="Rechercher un produit..." class="bg-transparent outline-none text-gray-700 w-64">
+                    </div>
+                    <button class="p-3 text-gray-600 hover:text-green-600 hover:bg-gray-50 rounded-full transition-all duration-300">
+                        <i class="fas fa-heart text-lg"></i>
+                    </button>
+                    <button onclick="openCart()" class="relative p-3 text-gray-600 hover:text-green-600 hover:bg-gray-50 rounded-full transition-all duration-300">
+                        <i class="fas fa-shopping-cart text-lg"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button onclick="openLogin()" class="bg-gradient-to-r from-green-600 to-emerald-500 text-white px-6 py-3 rounded-full hover:shadow-lg hover:scale-105 transition-all duration-300 font-medium">
+                        <i class="fas fa-user mr-2"></i>Connexion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section avec Slider -->
+    <section id="home" class="pt-20">
+        <div class="carousel-container h-96 relative">
+            <div class="carousel-track" id="hero-carousel">
+                <div class="min-w-full h-96 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center text-white">
+                    <div class="text-center">
+                        <h2 class="text-5xl font-bold mb-4">Bienvenue chez Food_Market</h2>
+                        <p class="text-xl mb-6">Les meilleurs produits frais livrés chez vous</p>
+                        <button class="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Découvrir nos produits
+                        </button>
+                    </div>
+                </div>
+                <div class="min-w-full h-96 bg-gradient-to-r from-orange-400 to-red-500 flex items-center justify-center text-white">
+                    <div class="text-center">
+                        <h2 class="text-5xl font-bold mb-4">Fruits & Légumes Bio</h2>
+                        <p class="text-xl mb-6">100% naturels, directement du producteur</p>
+                        <button class="bg-white text-orange-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Voir la sélection
+                        </button>
+                    </div>
+                </div>
+                <div class="min-w-full h-96 bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center text-white">
+                    <div class="text-center">
+                        <h2 class="text-5xl font-bold mb-4">Livraison Gratuite</h2>
+                        <p class="text-xl mb-6">Dès 50€ d'achat, livraison offerte</p>
+                        <button class="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Commander maintenant
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button onclick="prevSlide()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 p-2 rounded-full hover:bg-opacity-100 transition-all">
+                <i class="fas fa-chevron-left text-gray-700"></i>
+            </button>
+            <button onclick="nextSlide()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-80 p-2 rounded-full hover:bg-opacity-100 transition-all">
+                <i class="fas fa-chevron-right text-gray-700"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Section Produits avec Cartes Flip -->
+    <section id="products" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            
+            <!-- Carousel de Catégories -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-semibold mb-6 text-gray-700">Catégories Populaires</h3>
+                <div class="carousel-container">
+                    <div class="carousel-track" id="category-carousel">
+                        <div class="min-w-full grid grid-cols-1 md:grid-cols-4 gap-6">
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front relative overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400&h=300&fit=crop" alt="Fruits Frais" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                                            <div class="text-center text-white">
+                                                <h4 class="text-xl font-bold">Fruits Frais</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flip-card-back bg-green-600 flex items-center justify-center text-white p-6">
+                                        <div class="text-center">
+                                            <h4 class="text-xl font-bold mb-2">Fruits Frais</h4>
+                                            <p class="mb-4">Pommes, bananes, oranges et plus encore</p>
+                                            <button onclick="filterProducts('fruits')" class="bg-white text-green-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                                Voir tout
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front relative overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop" alt="Légumes Bio" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                                            <div class="text-center text-white">
+                                                <h4 class="text-xl font-bold">Légumes Bio</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flip-card-back bg-red-500 flex items-center justify-center text-white p-6">
+                                        <div class="text-center">
+                                            <h4 class="text-xl font-bold mb-2">Légumes Bio</h4>
+                                            <p class="mb-4">Carottes, tomates, salade fraîche</p>
+                                            <button onclick="filterProducts('legumes')" class="bg-white text-red-500 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                                Voir tout
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front relative overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=400&h=300&fit=crop" alt="Boulangerie" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                                            <div class="text-center text-white">
+                                                <h4 class="text-xl font-bold">Boulangerie</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flip-card-back bg-orange-500 flex items-center justify-center text-white p-6">
+                                        <div class="text-center">
+                                            <h4 class="text-xl font-bold mb-2">Boulangerie</h4>
+                                            <p class="mb-4">Pain frais, viennoiseries, pâtisseries</p>
+                                            <button onclick="filterProducts('boulangerie')" class="bg-white text-orange-500 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                                Voir tout
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flip-card h-64">
+                                <div class="flip-card-inner">
+                                    <div class="flip-card-front relative overflow-hidden">
+                                        <img src="https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=400&h=300&fit=crop" alt="Poissonnerie" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none';">
+                                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                                            <div class="text-center text-white">
+                                                <h4 class="text-xl font-bold">Poissonnerie</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flip-card-back bg-purple-500 flex items-center justify-center text-white p-6">
+                                        <div class="text-center">
+                                            <h4 class="text-xl font-bold mb-2">Poissonnerie</h4>
+                                            <p class="mb-4">Poissons frais, fruits de mer</p>
+                                            <button onclick="filterProducts('poisson')" class="bg-white text-purple-500 px-4 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                                                Voir tout
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grille de Produits -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="products-grid">
+                <!-- Les produits seront générés par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Panier (Modal) -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-2xl w-full max-h-96 overflow-y-auto slide-in">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Votre Panier</h3>
+                        <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div id="cart-items" class="space-y-4 mb-6">
+                        <!-- Les articles du panier seront affichés ici -->
+                    </div>
+                    <div class="border-t pt-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xl font-bold">Total: </span>
+                            <span id="cart-total" class="text-xl font-bold text-green-600">0,00 €</span>
+                        </div>
+                        <button class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors">
+                            Procéder au paiement
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Connexion -->
+    <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-md w-full bounce-in">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Connexion</h3>
+                        <button onclick="closeLogin()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    <div id="login-form">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-500" placeholder="votre@email.com">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Mot de passe</label>
+                            <input type="password" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-500" placeholder="••••••••">
+                        </div>
+                        <button class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors mb-4">
+                            Se connecter
+                        </button>
+                        <p class="text-center text-gray-600">
+                            Pas encore de compte ? 
+                            <button onclick="showSignup()" class="text-green-600 hover:underline">S'inscrire</button>
+                        </p>
+                    </div>
+                    <div id="signup-form" class="hidden">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Nom complet</label>
+                            <input type="text" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-500" placeholder="Jean Dupont">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
+                            <input type="email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-500" placeholder="votre@email.com">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Mot de passe</label>
+                            <input type="password" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-500" placeholder="••••••••">
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">Confirmer le mot de passe</label>
+                            <input type="password" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-green-500" placeholder="••••••••">
+                        </div>
+                        <button class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors mb-4">
+                            S'inscrire
+                        </button>
+                        <p class="text-center text-gray-600">
+                            Déjà un compte ? 
+                            <button onclick="showLogin()" class="text-green-600 hover:underline">Se connecter</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Données des produits avec images réelles
+        const products = [
+            {
+                id: 1,
+                name: "Pommes Gala Bio",
+                price: 3.50,
+                category: "fruits",
+                image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300&h=300&fit=crop",
+                description: "Pommes croquantes et sucrées, cultivées en agriculture biologique"
+            },
+            {
+                id: 2,
+                name: "Tomates Cerises",
+                price: 4.20,
+                category: "legumes",
+                image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=300&h=300&fit=crop",
+                description: "Tomates cerises juteuses et savoureuses"
+            },
+            {
+                id: 3,
+                name: "Pain de Campagne",
+                price: 2.80,
+                category: "boulangerie",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300&h=300&fit=crop",
+                description: "Pain artisanal cuit au feu de bois"
+            },
+            {
+                id: 4,
+                name: "Saumon Frais",
+                price: 18.90,
+                category: "poisson",
+                image: "https://images.unsplash.com/photo-1544943910-4c1dc44aab44?w=300&h=300&fit=crop",
+                description: "Filet de saumon frais de l'Atlantique"
+            },
+            {
+                id: 5,
+                name: "Bananes Bio",
+                price: 2.30,
+                category: "fruits",
+                image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=300&h=300&fit=crop",
+                description: "Bananes mûres et sucrées, commerce équitable"
+            },
+            {
+                id: 6,
+                name: "Carottes Nouvelles",
+                price: 1.80,
+                category: "legumes",
+                image: "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=300&h=300&fit=crop",
+                description: "Carottes tendres et croquantes"
+            },
+            {
+                id: 7,
+                name: "Croissants Pur Beurre",
+                price: 1.20,
+                category: "boulangerie",
+                image: "https://images.unsplash.com/photo-1555507036-ab794f4afe5b?w=300&h=300&fit=crop",
+                description: "Croissants feuilletés au beurre AOP"
+            },
+            {
+                id: 8,
+                name: "Crevettes Roses",
+                price: 12.50,
+                category: "poisson",
+                image: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=300&h=300&fit=crop",
+                description: "Crevettes roses fraîches de Méditerranée"
+            }
+        ];
+
+        let cart = [];
+        let currentSlide = 0;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            displayProducts(products);
+            startCarousel();
+        });
+
+        // Affichage des produits
+        function displayProducts(productsToShow) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            productsToShow.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-hover bg-white rounded-lg shadow-md overflow-hidden fade-in';
+                productCard.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover" 
+                         onerror="this.src=''; this.alt='Image non disponible'; this.style.display='none';">
+                    <div class="p-4">
+                        <h3 class="text-lg font-semibold mb-2 text-gray-800">${product.name}</h3>
+                        <p class="text-gray-600 text-sm mb-3">${product.description}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-green-600">${product.price.toFixed(2)} €</span>
+                            <button onclick="addToCart(${product.id})" 
+                                    class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-cart-plus mr-2"></i>Ajouter
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(productCard);
+            });
+        }
+
+        // Filtrage des produits
+        function filterProducts(category) {
+            const filtered = products.filter(product => product.category === category);
+            displayProducts(filtered);
+        }
+
+        // Gestion du panier
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartDisplay();
+            
+            // Animation d'ajout
+            const button = event.target;
+            button.innerHTML = '<i class="fas fa-check mr-2"></i>Ajouté !';
+            button.classList.add('bg-green-700');
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-cart-plus mr-2"></i>Ajouter';
+                button.classList.remove('bg-green-700');
+            }, 1000);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            cartTotal.textContent = totalPrice.toFixed(2) + ' €';
+            
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'flex justify-between items-center p-3 bg-gray-50 rounded-lg';
+                cartItem.innerHTML = `
+                    <div class="flex items-center">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded mr-3"
+                             onerror="this.style.display='none';">
+                        <div>
+                            <h4 class="font-semibold">${item.name}</h4>
+                            <p class="text-sm text-gray-600">Quantité: ${item.quantity}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="font-bold text-green-600 mr-3">${(item.price * item.quantity).toFixed(2)} €</span>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+        }
+
+        // Gestion des modals
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function openLogin() {
+            document.getElementById('login-modal').classList.remove('hidden');
+        }
+
+        function closeLogin() {
+            document.getElementById('login-modal').classList.add('hidden');
+        }
+
+        function showSignup() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('signup-form').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('signup-form').classList.add('hidden');
+            document.getElementById('login-form').classList.remove('hidden');
+        }
+
+        // Carousel du hero
+        function nextSlide() {
+            const carousel = document.getElementById('hero-carousel');
+            const slides = carousel.children;
+            currentSlide = (currentSlide + 1) % slides.length;
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function prevSlide() {
+            const carousel = document.getElementById('hero-carousel');
+            const slides = carousel.children;
+            currentSlide = currentSlide === 0 ? slides.length - 1 : currentSlide - 1;
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function startCarousel() {
+            setInterval(nextSlide, 5000);
+        }
+
+        // Navigation smooth
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fermeture des modals en cliquant à l'extérieur
+        document.getElementById('cart-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeCart();
+        });
+
+        document.getElementById('login-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeLogin();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'976bbf23447eb7a7',t:'MTc1NjQ2NzM0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
